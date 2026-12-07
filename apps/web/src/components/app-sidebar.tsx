@@ -90,7 +90,7 @@ function organizationGroups(
 	];
 }
 
-function brandGroups(organization: OrganizationSummary, brand: Brand): NavGroup[] {
+function brandGroups(organization: OrganizationSummary, brand: Brand, mode?: DeploymentMode): NavGroup[] {
 	const params = brandLinkParams(organization, brand);
 	const dashboard: NavItem[] = [
 		{ title: "Overview", link: { to: "/app/org/$org/brand/$brand", params }, icon: IconDashboard, exact: true },
@@ -115,23 +115,28 @@ function brandGroups(organization: OrganizationSummary, brand: Brand): NavGroup[
 	const groups: NavGroup[] = [{ label: "Dashboard", items: dashboard }];
 
 	if (brand.onboarded) {
-		groups.push({
-			label: "Settings",
-			items: [
-				{ title: "Brand", link: { to: "/app/org/$org/brand/$brand/settings/brand", params }, icon: IconBuilding },
-				{
-					title: "Competitors",
-					link: { to: "/app/org/$org/brand/$brand/settings/competitors", params },
-					icon: IconBuildings,
-				},
-				{
-					title: "Prompts",
-					link: { to: "/app/org/$org/brand/$brand/settings/prompts", params },
-					icon: IconListDetails,
-				},
-				{ title: "LLMs", link: { to: "/app/org/$org/brand/$brand/settings/llms", params }, icon: IconCpu },
-			],
-		});
+		const settings: NavItem[] = [
+			{ title: "Brand", link: { to: "/app/org/$org/brand/$brand/settings/brand", params }, icon: IconBuilding },
+			{
+				title: "Competitors",
+				link: { to: "/app/org/$org/brand/$brand/settings/competitors", params },
+				icon: IconBuildings,
+			},
+			{
+				title: "Prompts",
+				link: { to: "/app/org/$org/brand/$brand/settings/prompts", params },
+				icon: IconListDetails,
+			},
+			{ title: "LLMs", link: { to: "/app/org/$org/brand/$brand/settings/llms", params }, icon: IconCpu },
+		];
+		if (mode === "local") {
+			settings.push({
+				title: "Spend",
+				link: { to: "/app/org/$org/brand/$brand/settings/spend", params },
+				icon: IconReceipt,
+			});
+		}
+		groups.push({ label: "Settings", items: settings });
 	}
 
 	return groups;
@@ -150,7 +155,7 @@ export function AppSidebar({ section, organization, brand }: AppSidebarProps) {
 	const adminItems = section === "account" ? [] : adminNavItems({ isAdmin, hasReportAccess, reportsEnabled });
 
 	const groups: NavGroup[] = [
-		...(section === "brand" && organization && brand ? brandGroups(organization, brand) : []),
+		...(section === "brand" && organization && brand ? brandGroups(organization, brand, mode) : []),
 		...(section === "organization" && organization ? organizationGroups(organization, features, mode) : []),
 		...(section === "admin" && adminItems.length > 0 ? [{ label: "Admin", items: adminItems }] : []),
 	];

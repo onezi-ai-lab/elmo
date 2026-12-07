@@ -102,6 +102,7 @@ import { Route as AuthedAppOrgOrgBrandBrandSettingsBrandRouteImport } from './ro
 import { Route as AuthedAppOrgOrgBrandBrandSettingsCompetitorsRouteImport } from './routes/_authed/app/org/$org/brand/$brand/settings/competitors'
 import { Route as AuthedAppOrgOrgBrandBrandSettingsLlmsRouteImport } from './routes/_authed/app/org/$org/brand/$brand/settings/llms'
 import { Route as AuthedAppOrgOrgBrandBrandSettingsPromptsRouteImport } from './routes/_authed/app/org/$org/brand/$brand/settings/prompts'
+import { Route as AuthedAppOrgOrgBrandBrandSettingsSpendRouteImport } from './routes/_authed/app/org/$org/brand/$brand/settings/spend'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -615,6 +616,12 @@ const AuthedAppOrgOrgBrandBrandSettingsPromptsRoute =
     path: '/settings/prompts',
     getParentRoute: () => AuthedAppOrgOrgBrandBrandRoute,
   } as any)
+const AuthedAppOrgOrgBrandBrandSettingsSpendRoute =
+  AuthedAppOrgOrgBrandBrandSettingsSpendRouteImport.update({
+    id: '/settings/spend',
+    path: '/settings/spend',
+    getParentRoute: () => AuthedAppOrgOrgBrandBrandRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -707,6 +714,7 @@ export interface FileRoutesByFullPath {
   '/app/org/$org/brand/$brand/settings/competitors': typeof AuthedAppOrgOrgBrandBrandSettingsCompetitorsRoute
   '/app/org/$org/brand/$brand/settings/llms': typeof AuthedAppOrgOrgBrandBrandSettingsLlmsRoute
   '/app/org/$org/brand/$brand/settings/prompts': typeof AuthedAppOrgOrgBrandBrandSettingsPromptsRoute
+  '/app/org/$org/brand/$brand/settings/spend': typeof AuthedAppOrgOrgBrandBrandSettingsSpendRoute
   '/app/org/$org/brand/$brand/prompts/': typeof AuthedAppOrgOrgBrandBrandPromptsIndexRoute
   '/app/org/$org/brand/$brand/settings/': typeof AuthedAppOrgOrgBrandBrandSettingsIndexRoute
 }
@@ -795,6 +803,7 @@ export interface FileRoutesByTo {
   '/app/org/$org/brand/$brand/settings/competitors': typeof AuthedAppOrgOrgBrandBrandSettingsCompetitorsRoute
   '/app/org/$org/brand/$brand/settings/llms': typeof AuthedAppOrgOrgBrandBrandSettingsLlmsRoute
   '/app/org/$org/brand/$brand/settings/prompts': typeof AuthedAppOrgOrgBrandBrandSettingsPromptsRoute
+  '/app/org/$org/brand/$brand/settings/spend': typeof AuthedAppOrgOrgBrandBrandSettingsSpendRoute
   '/app/org/$org/brand/$brand/prompts': typeof AuthedAppOrgOrgBrandBrandPromptsIndexRoute
   '/app/org/$org/brand/$brand/settings': typeof AuthedAppOrgOrgBrandBrandSettingsIndexRoute
 }
@@ -891,6 +900,7 @@ export interface FileRoutesById {
   '/_authed/app/org/$org/brand/$brand/settings/competitors': typeof AuthedAppOrgOrgBrandBrandSettingsCompetitorsRoute
   '/_authed/app/org/$org/brand/$brand/settings/llms': typeof AuthedAppOrgOrgBrandBrandSettingsLlmsRoute
   '/_authed/app/org/$org/brand/$brand/settings/prompts': typeof AuthedAppOrgOrgBrandBrandSettingsPromptsRoute
+  '/_authed/app/org/$org/brand/$brand/settings/spend': typeof AuthedAppOrgOrgBrandBrandSettingsSpendRoute
   '/_authed/app/org/$org/brand/$brand/prompts/': typeof AuthedAppOrgOrgBrandBrandPromptsIndexRoute
   '/_authed/app/org/$org/brand/$brand/settings/': typeof AuthedAppOrgOrgBrandBrandSettingsIndexRoute
 }
@@ -987,6 +997,7 @@ export interface FileRouteTypes {
     | '/app/org/$org/brand/$brand/settings/competitors'
     | '/app/org/$org/brand/$brand/settings/llms'
     | '/app/org/$org/brand/$brand/settings/prompts'
+    | '/app/org/$org/brand/$brand/settings/spend'
     | '/app/org/$org/brand/$brand/prompts/'
     | '/app/org/$org/brand/$brand/settings/'
   fileRoutesByTo: FileRoutesByTo
@@ -1075,6 +1086,7 @@ export interface FileRouteTypes {
     | '/app/org/$org/brand/$brand/settings/competitors'
     | '/app/org/$org/brand/$brand/settings/llms'
     | '/app/org/$org/brand/$brand/settings/prompts'
+    | '/app/org/$org/brand/$brand/settings/spend'
     | '/app/org/$org/brand/$brand/prompts'
     | '/app/org/$org/brand/$brand/settings'
   id:
@@ -1170,6 +1182,7 @@ export interface FileRouteTypes {
     | '/_authed/app/org/$org/brand/$brand/settings/competitors'
     | '/_authed/app/org/$org/brand/$brand/settings/llms'
     | '/_authed/app/org/$org/brand/$brand/settings/prompts'
+    | '/_authed/app/org/$org/brand/$brand/settings/spend'
     | '/_authed/app/org/$org/brand/$brand/prompts/'
     | '/_authed/app/org/$org/brand/$brand/settings/'
   fileRoutesById: FileRoutesById
@@ -1867,6 +1880,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedAppOrgOrgBrandBrandSettingsPromptsRouteImport
       parentRoute: typeof AuthedAppOrgOrgBrandBrandRoute
     }
+    '/_authed/app/org/$org/brand/$brand/settings/spend': {
+      id: '/_authed/app/org/$org/brand/$brand/settings/spend'
+      path: '/settings/spend'
+      fullPath: '/app/org/$org/brand/$brand/settings/spend'
+      preLoaderRoute: typeof AuthedAppOrgOrgBrandBrandSettingsSpendRouteImport
+      parentRoute: typeof AuthedAppOrgOrgBrandBrandRoute
+    }
   }
 }
 
@@ -1934,6 +1954,7 @@ interface AuthedAppOrgOrgBrandBrandRouteChildren {
   AuthedAppOrgOrgBrandBrandSettingsCompetitorsRoute: typeof AuthedAppOrgOrgBrandBrandSettingsCompetitorsRoute
   AuthedAppOrgOrgBrandBrandSettingsLlmsRoute: typeof AuthedAppOrgOrgBrandBrandSettingsLlmsRoute
   AuthedAppOrgOrgBrandBrandSettingsPromptsRoute: typeof AuthedAppOrgOrgBrandBrandSettingsPromptsRoute
+  AuthedAppOrgOrgBrandBrandSettingsSpendRoute: typeof AuthedAppOrgOrgBrandBrandSettingsSpendRoute
   AuthedAppOrgOrgBrandBrandPromptsIndexRoute: typeof AuthedAppOrgOrgBrandBrandPromptsIndexRoute
   AuthedAppOrgOrgBrandBrandSettingsIndexRoute: typeof AuthedAppOrgOrgBrandBrandSettingsIndexRoute
 }
@@ -1968,6 +1989,8 @@ const AuthedAppOrgOrgBrandBrandRouteChildren: AuthedAppOrgOrgBrandBrandRouteChil
       AuthedAppOrgOrgBrandBrandSettingsLlmsRoute,
     AuthedAppOrgOrgBrandBrandSettingsPromptsRoute:
       AuthedAppOrgOrgBrandBrandSettingsPromptsRoute,
+    AuthedAppOrgOrgBrandBrandSettingsSpendRoute:
+      AuthedAppOrgOrgBrandBrandSettingsSpendRoute,
     AuthedAppOrgOrgBrandBrandPromptsIndexRoute:
       AuthedAppOrgOrgBrandBrandPromptsIndexRoute,
     AuthedAppOrgOrgBrandBrandSettingsIndexRoute:
