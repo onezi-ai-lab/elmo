@@ -77,6 +77,8 @@ Brand onboarding and the Opportunities report also need one direct LLM API key �
 | `MISTRAL_API_KEY` | Mistral API key — enables Mistral tracking |
 | `DATAFORSEO_LOGIN` | DataForSEO login — optional, enables DataForSEO targets such as `chatgpt:dataforseo:online`, `gemini:dataforseo:online`, `google-ai-mode:dataforseo:online`, and `perplexity:dataforseo:online` |
 | `DATAFORSEO_PASSWORD` | DataForSEO password |
+| `DATAFORSEO_LOCATION_CODE` | Optional [DataForSEO location code](https://docs.dataforseo.com/v3/serp/google/locations/) every DataForSEO target searches from. Defaults to `2840` (United States); `2076` is Brazil. |
+| `DATAFORSEO_LANGUAGE_CODE` | Optional DataForSEO language code, such as `pt`. Defaults to `en`. Google AI Mode and the Gemini scraper only list some languages with a region, so they get that form (`pt` becomes `pt-BR`). |
 | `SCRAPE_TARGETS` | Comma-separated `model:provider[:version][:online]` entries. See [Providers](/docs/user-guide/providers#scrape_targets-format). |
 
 ### Mention Judging

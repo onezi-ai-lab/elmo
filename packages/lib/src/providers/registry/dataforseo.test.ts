@@ -69,6 +69,7 @@ const stored = (result: { rawOutput: unknown }) => extractRun(result.rawOutput, 
 afterEach(() => {
 	vi.clearAllMocks();
 	vi.unstubAllGlobals();
+	vi.unstubAllEnvs();
 	vi.useRealTimers();
 });
 
@@ -283,6 +284,38 @@ describe("dataforseo provider", () => {
 		expect(stored(result).citations).toHaveLength(1);
 		expect(stored(result).citations[0].domain).toBe("whathifi.com");
 		expect(result.webQueries).toEqual(["unavailable"]);
+	});
+
+	it("searches from the configured location, giving AI Mode and the Gemini scraper the regional language", async () => {
+		vi.stubEnv("DATAFORSEO_LOCATION_CODE", "2076");
+		vi.stubEnv("DATAFORSEO_LANGUAGE_CODE", "pt");
+		const ok = { tasks: [{ status_code: 20000, status_message: "Ok.", result: [{ markdown: "Resposta." }] }] };
+		dataforseoClient.chatGptLlmScraperLiveAdvanced.mockResolvedValueOnce(ok);
+		dataforseoClient.geminiLlmScraperLiveAdvanced.mockResolvedValueOnce(ok);
+		dataforseoClient.googleAiModeLiveAdvanced.mockResolvedValueOnce(ok);
+		dataforseoClient.googleOrganicLiveAdvanced.mockResolvedValueOnce(AI_OVERVIEW_OK);
+
+		for (const model of ["chatgpt", "gemini", "google-ai-mode", "google-ai-overview"]) {
+			await dataforseo.run(model, "Qual a melhor caixa de som?", { webSearch: true });
+		}
+
+		const sent = (mock: typeof dataforseoClient.chatGptLlmScraperLiveAdvanced) => mock.mock.calls[0][0][0];
+		expect(sent(dataforseoClient.chatGptLlmScraperLiveAdvanced)).toMatchObject({
+			location_code: 2076,
+			language_code: "pt",
+		});
+		expect(sent(dataforseoClient.googleOrganicLiveAdvanced)).toMatchObject({
+			location_code: 2076,
+			language_code: "pt",
+		});
+		expect(sent(dataforseoClient.geminiLlmScraperLiveAdvanced)).toMatchObject({
+			location_code: 2076,
+			language_code: "pt-BR",
+		});
+		expect(sent(dataforseoClient.googleAiModeLiveAdvanced)).toMatchObject({
+			location_code: 2076,
+			language_code: "pt-BR",
+		});
 	});
 
 	it("retries the AI Overview request when DataForSEO returns a transient server error", async () => {

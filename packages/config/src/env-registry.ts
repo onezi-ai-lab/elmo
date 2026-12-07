@@ -122,6 +122,20 @@ export const ENV_REGISTRY: EnvVarSpec[] = [
 		description: "DataForSEO account password.",
 	},
 	{
+		name: "DATAFORSEO_LOCATION_CODE",
+		scope: "server",
+		requiredBy: "optional",
+		description:
+			"DataForSEO location code every DataForSEO target searches from (default 2840, United States). For example, 2076 for Brazil.",
+	},
+	{
+		name: "DATAFORSEO_LANGUAGE_CODE",
+		scope: "server",
+		requiredBy: "optional",
+		description:
+			"DataForSEO language code (default en), such as pt. Google AI Mode and the Gemini scraper get the regional form they require (pt becomes pt-BR).",
+	},
+	{
 		name: "OPENAI_API_KEY",
 		scope: "server",
 		requiredBy: "dynamic-scrape-targets",

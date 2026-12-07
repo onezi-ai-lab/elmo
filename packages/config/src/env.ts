@@ -1,3 +1,4 @@
+import { dataforseoLocaleFromEnv } from "./dataforseo-locale";
 import { ENV_REGISTRY, RESEARCH_PROVIDER_PREFERENCE } from "./env-registry";
 import { parseScrapeTargets } from "./scrape-targets";
 import type { DeploymentMode, EnvRequirement } from "./types";
@@ -199,6 +200,7 @@ export function assertRequiredEnv(env: EnvMap = process.env): void {
 	if (missing.length > 0) {
 		throw new Error(formatMissingEnvVars(missing));
 	}
+	dataforseoLocaleFromEnv(env);
 }
 
 export function getEnv(key: string, defaultValue: string, env: EnvMap = process.env): string {

@@ -202,6 +202,8 @@ One account reaches three different DataForSEO products, and the target picks be
 
 The scraped ChatGPT and Gemini runs return what a real user sees, including product cards and tables, and ChatGPT reports its query fan-out. They take roughly a minute, since a live session has to finish.
 
+Scraped and SERP runs search from the United States in English unless you set `DATAFORSEO_LOCATION_CODE` and `DATAFORSEO_LANGUAGE_CODE` (for example, `2076` and `pt` for Brazil). The setting applies to every DataForSEO target in the deployment. LLM Responses runs, including Perplexity, are not localized.
+
 #### Pinning a model
 
 Adding a version slug switches ChatGPT or Gemini to the **LLM Responses** API, which calls the vendor's model API instead of the consumer product:

@@ -1,3 +1,4 @@
+import { dataforseoLocaleFromEnv } from "@workspace/config/dataforseo-locale";
 import * as client from "dataforseo-client";
 import { getCredential } from "../../secrets";
 import { configuredWhen } from "../config";
@@ -12,9 +13,9 @@ import { type Attempt, nonEmptyStrings } from "./scrape-shared";
 const MAX_PROMPT_CHARS = 500;
 
 // Country localization is intentionally not exposed via SCRAPE_TARGETS yet
-// because support differs by DataForSEO surface and underlying model.
-export const DFS_LOCATION_CODE = 2840;
-export const DFS_LANGUAGE_CODE = "en";
+// because support differs by DataForSEO surface and underlying model; one
+// deployment-wide locale comes from the environment instead.
+export const dfsLocale = () => dataforseoLocaleFromEnv();
 
 export const isDataforseoConfigured = configuredWhen("DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD");
 

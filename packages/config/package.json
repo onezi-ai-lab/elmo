@@ -10,6 +10,7 @@
 	},
 	"exports": {
 		"./constants": "./src/constants.ts",
+		"./dataforseo-locale": "./src/dataforseo-locale.ts",
 		"./entitlements": "./src/entitlements.ts",
 		"./env": "./src/env.ts",
 		"./env-registry": "./src/env-registry.ts",

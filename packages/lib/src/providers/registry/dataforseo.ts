@@ -1,3 +1,4 @@
+import type { DataforseoLocale } from "@workspace/config/dataforseo-locale";
 import * as client from "dataforseo-client";
 import {
 	extractCitationsFromDataforseoLlm,
@@ -10,9 +11,8 @@ import {
 	assertPromptLength,
 	createDfsAiApi,
 	createDfsSerpApi,
-	DFS_LANGUAGE_CODE,
-	DFS_LOCATION_CODE,
 	dfsFirstResult,
+	dfsLocale,
 	dfsResultOrError,
 	fanOutQueries,
 	isDataforseoConfigured,
@@ -37,24 +37,24 @@ const LLM_MODELS: Record<string, { defaultModelName: string; call: keyof typeof 
 
 /** LLM Scraper API: the default route, since it drives the real consumer products. */
 const SCRAPER_CALLS = {
-	chatgpt: (api: client.AiOptimizationApi, prompt: string) =>
+	chatgpt: (api: client.AiOptimizationApi, prompt: string, locale: DataforseoLocale) =>
 		api.chatGptLlmScraperLiveAdvanced([
 			new client.AiOptimizationChatGptLlmScraperLiveAdvancedRequestInfo({
 				keyword: prompt,
-				location_code: DFS_LOCATION_CODE,
-				language_code: DFS_LANGUAGE_CODE,
+				location_code: locale.locationCode,
+				language_code: locale.languageCode,
 				// ChatGPT decides per prompt whether to search; force it so a tracked
 				// run always reflects the browsing experience. Gemini always searches
 				// and has no equivalent flag.
 				force_web_search: true,
 			}),
 		]),
-	gemini: (api: client.AiOptimizationApi, prompt: string) =>
+	gemini: (api: client.AiOptimizationApi, prompt: string, locale: DataforseoLocale) =>
 		api.geminiLlmScraperLiveAdvanced([
 			new client.AiOptimizationGeminiLlmScraperLiveAdvancedRequestInfo({
 				keyword: prompt,
-				location_code: DFS_LOCATION_CODE,
-				language_code: DFS_LANGUAGE_CODE,
+				location_code: locale.locationCode,
+				language_code: locale.regionalLanguageCode,
 			}),
 		]),
 } as const;
@@ -87,10 +87,11 @@ const LLM_CALLS = {
 async function runGoogleAiMode(prompt: string): Promise<ScrapeResult> {
 	assertPromptLength(prompt);
 	const api = createDfsSerpApi();
+	const { locationCode, regionalLanguageCode } = dfsLocale();
 	const requestInfo = new client.SerpGoogleAiModeLiveAdvancedRequestInfo({
 		keyword: prompt,
-		location_code: DFS_LOCATION_CODE,
-		language_code: DFS_LANGUAGE_CODE,
+		location_code: locationCode,
+		language_code: regionalLanguageCode,
 		depth: 10,
 	});
 
@@ -111,10 +112,11 @@ async function runGoogleAiMode(prompt: string): Promise<ScrapeResult> {
 function runGoogleAiOverview(prompt: string): Promise<ScrapeResult> {
 	assertPromptLength(prompt);
 	const api = createDfsSerpApi();
+	const { locationCode, languageCode } = dfsLocale();
 	const requestInfo = new client.SerpGoogleOrganicLiveAdvancedRequestInfo({
 		keyword: prompt,
-		location_code: DFS_LOCATION_CODE,
-		language_code: DFS_LANGUAGE_CODE,
+		location_code: locationCode,
+		language_code: languageCode,
 		depth: 10,
 		// AI Overviews are generated on demand; without this DataForSEO only
 		// returns whatever it had cached, so most runs would come back empty.
@@ -223,7 +225,7 @@ async function runLlmResponse(model: string, prompt: string, options?: ProviderO
 }
 
 async function runLlmScraper(model: keyof typeof SCRAPER_CALLS, prompt: string): Promise<ScrapeResult> {
-	const response = await SCRAPER_CALLS[model](createDfsAiApi(), prompt);
+	const response = await SCRAPER_CALLS[model](createDfsAiApi(), prompt, dfsLocale());
 	const result = dfsFirstResult<{ model?: string; fan_out_queries?: unknown }>(response);
 	const raw = sanitizeForJson(response);
 	const citations = extractCitationsFromDataforseoScraper(raw);
