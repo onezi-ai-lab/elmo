@@ -15,6 +15,8 @@ export function setMockProviderBalances(balances: ProviderBalance[], options: { 
 
 export const getSpendStateFn = async (_args?: { data: unknown }) => undefined;
 
+export const getBrandSpendStateFn = async (_args?: { data: unknown }) => undefined;
+
 export const getProviderBalancesFn = async (_args?: { data: unknown }): Promise<ProviderBalance[]> => {
 	if (_pending) return new Promise(() => {});
 	return _balances;
