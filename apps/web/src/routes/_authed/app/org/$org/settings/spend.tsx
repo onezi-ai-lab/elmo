@@ -130,12 +130,12 @@ function StatCard({
 	return (
 		<Card className="gap-1 px-5 py-4 shadow-none">
 			<span className="text-sm font-semibold text-muted-foreground">{label}</span>
+			<span className="text-3xl font-bold tracking-tight tabular-nums">{value}</span>
 			<span
-				className={cn("text-3xl font-bold tracking-tight tabular-nums", tone === "destructive" && "text-destructive")}
+				className={cn("text-sm tabular-nums", tone === "destructive" ? "text-destructive" : "text-muted-foreground")}
 			>
-				{value}
+				{detail}
 			</span>
-			<span className="text-sm text-muted-foreground tabular-nums">{detail}</span>
 		</Card>
 	);
 }
@@ -186,7 +186,7 @@ function DailySpendChart({ days }: { days: SpendDay[] }) {
 							tickMargin={8}
 							width={56}
 							tick={{ fontSize: 11 }}
-							tickFormatter={(value: number) => formatUsd(value)}
+							tickFormatter={(value: number) => (value === 0 ? "$0" : `$${value.toFixed(value < 0.1 ? 3 : 2)}`)}
 						/>
 						<ChartTooltip
 							isAnimationActive={false}
