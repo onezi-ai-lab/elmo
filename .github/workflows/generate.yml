@@ -56,7 +56,7 @@ permissions:
 
 jobs:
   generate:
-    if: github.event_name == 'push' || inputs.task == 'generate'
+    if: github.repository == 'elmohq/elmo' && (github.event_name == 'push' || inputs.task == 'generate')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -97,7 +97,7 @@ jobs:
           BUMP: ${{ inputs.bump != 'derive' && inputs.bump || '' }}
 
   upgrade:
-    if: github.event_name == 'schedule' || inputs.task == 'upgrade'
+    if: github.repository == 'elmohq/elmo' && (github.event_name == 'schedule' || inputs.task == 'upgrade')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -130,7 +130,7 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
 
   publish:
-    if: '(github.event_name == ''workflow_run'' && github.event.workflow_run.conclusion == ''success'') || inputs.task == ''publish'''
+    if: 'github.repository == ''elmohq/elmo'' && ((github.event_name == ''workflow_run'' && github.event.workflow_run.conclusion == ''success'') || inputs.task == ''publish'')'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

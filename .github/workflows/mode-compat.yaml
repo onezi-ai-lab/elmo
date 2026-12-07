@@ -32,6 +32,7 @@ concurrency:
 
 jobs:
   smoke:
+    if: github.repository == 'elmohq/elmo'
     runs-on: blacksmith-2vcpu-ubuntu-2404-arm
     timeout-minutes: 10
 

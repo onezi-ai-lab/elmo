@@ -26,6 +26,7 @@ permissions:
 jobs:
   release:
     name: Release
+    if: github.repository == 'elmohq/elmo'
     runs-on: blacksmith-4vcpu-ubuntu-2404
     permissions:
       contents: write

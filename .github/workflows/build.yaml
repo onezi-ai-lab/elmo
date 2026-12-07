@@ -35,6 +35,7 @@ concurrency:
 jobs:
   build:
     name: Build
+    if: github.repository == 'elmohq/elmo'
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 25
 

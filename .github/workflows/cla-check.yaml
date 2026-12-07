@@ -24,6 +24,7 @@ concurrency:
 jobs:
   cla:
     name: Verify CLA signature
+    if: github.repository == 'elmohq/elmo'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

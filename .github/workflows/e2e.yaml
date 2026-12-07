@@ -56,7 +56,7 @@ jobs:
   # jobs gate on `!= 'false'` so they still run if this one fails.
   changes:
     name: Detect Code Changes
-    if: github.event_name == 'pull_request'
+    if: github.repository == 'elmohq/elmo' && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -80,7 +80,7 @@ jobs:
   e2e:
     name: E2E Integration Tests
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    if: ${{ !cancelled() && github.repository == 'elmohq/elmo' && needs.changes.outputs.code != 'false' }}
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 45
 
@@ -308,7 +308,7 @@ jobs:
   scheduling-policy:
     name: Scheduling Policy Verification
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    if: ${{ !cancelled() && github.repository == 'elmohq/elmo' && needs.changes.outputs.code != 'false' }}
     runs-on: blacksmith-2vcpu-ubuntu-2404-arm
     timeout-minutes: 15
 
