@@ -176,6 +176,21 @@ export function projectSpend(brands: BrandProjectionInput[], monthToDateUsd: num
 	};
 }
 
+export type SpendState = { usage: UsageSummary; projection: SpendProjection };
+
+/**
+ * One brand's share: its own usage, and a projection priced exactly like the
+ * estimate on its LLMs page, which counts the brand whether or not it is paused.
+ */
+export function summarizeBrandSpend(rows: UsageRow[], brand: BrandProjectionInput, now: Date): SpendState {
+	const usage = summarizeUsage(
+		rows.filter((row) => row.brandId === brand.brandId),
+		now,
+		new Map([[brand.brandId, brand.name]]),
+	);
+	return { usage, projection: projectSpend([brand], usage.month.costUsd, now) };
+}
+
 export type BalanceFigure = { label: string; valueUsd: number | null };
 
 export type ProviderBalance =

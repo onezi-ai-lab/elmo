@@ -1,5 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import { collectProviderBalances, projectSpend, summarizeUsage, type UsageRow } from "../spend-core";
+import { projectSelectionCostUsd } from "@/components/platform-picker";
+import {
+	type BrandProjectionInput,
+	collectProviderBalances,
+	projectSpend,
+	summarizeBrandSpend,
+	summarizeUsage,
+	type UsageRow,
+} from "../spend-core";
 
 const NOW = new Date("2026-08-20T15:00:00Z");
 const BRANDS = new Map([
@@ -124,6 +132,63 @@ describe("projectSpend", () => {
 		);
 		expect(projection.monthlyUsd).toBeCloseTo(4.5, 6);
 		expect(projection.hasUnpricedPlatforms).toBe(true);
+	});
+});
+
+describe("summarizeBrandSpend", () => {
+	const costBasis = { enabledPrompts: 12, runsPerDay: 2, replication: 1 };
+	const acme: BrandProjectionInput = {
+		brandId: "brand-a",
+		name: "Acme",
+		enabledModels: ["chatgpt", "gemini"],
+		options: [
+			{ model: "chatgpt", costPerRunUsd: 0.01 },
+			{ model: "gemini", costPerRunUsd: 0.005 },
+			{ model: "perplexity", costPerRunUsd: 0.02 },
+		],
+		costBasis,
+	};
+	const rows = [
+		row({ day: "2026-08-19", brandId: "brand-a", model: "chatgpt", runs: 4, costUsd: 0.04 }),
+		row({ day: "2026-08-19", brandId: "brand-a", model: "gemini", runs: 2, costUsd: 0.01, failed: true }),
+		row({ day: "2026-07-25", brandId: "brand-a", model: "gemini", runs: 6, costUsd: 0.03 }),
+		row({ day: "2026-08-19", brandId: "brand-b", model: "chatgpt", runs: 50, costUsd: 0.5 }),
+		row({ day: "2026-08-02", brandId: "brand-b", model: "perplexity", runs: 10, costUsd: 0.2, failed: true }),
+	];
+
+	it("counts only the brand's own runs in every total, the chart, and the platform breakdown", () => {
+		const { usage } = summarizeBrandSpend(rows, acme, NOW);
+
+		expect(usage.month).toMatchObject({ runs: 6, failedRuns: 2 });
+		expect(usage.month.costUsd).toBeCloseTo(0.05, 6);
+		expect(usage.last30Days).toMatchObject({ runs: 12, failedRuns: 2 });
+		expect(usage.last30Days.costUsd).toBeCloseTo(0.08, 6);
+		expect(usage.daily.find((day) => day.date === "2026-08-19")).toMatchObject({ runs: 6, failedRuns: 2 });
+		expect(usage.daily.find((day) => day.date === "2026-08-02")).toMatchObject({ runs: 0, costUsd: 0 });
+		expect(usage.byPlatform.map((platform) => platform.key)).toEqual(["chatgpt", "gemini"]);
+		expect(usage.byBrand.map((brand) => brand.label)).toEqual(["Acme"]);
+	});
+
+	it("projects a full month at the same figure the brand's LLMs page shows", () => {
+		const { projection } = summarizeBrandSpend(rows, acme, NOW);
+		const llmsPageEstimate = projectSelectionCostUsd(
+			acme.options.map((option) => ({ ...option, webSearch: false, access: "api" as const })),
+			new Set(acme.enabledModels),
+			costBasis,
+		);
+
+		// 12 prompts twice a day for 30 days at 1.5 cents across the two picked platforms.
+		expect(projection.monthlyUsd).toBeCloseTo(10.8, 6);
+		expect(projection.monthlyUsd).toBeCloseTo(llmsPageEstimate, 6);
+		expect(projection.byBrand).toEqual([{ brandId: "brand-a", name: "Acme", monthlyUsd: projection.monthlyUsd }]);
+	});
+
+	it("finishes the month from the brand's own spend so far, not the organization's", () => {
+		const { usage, projection } = summarizeBrandSpend(rows, acme, NOW);
+
+		// August 20th leaves 11 days at 10.8 / 30 a day.
+		expect(projection.monthEndUsd).toBeCloseTo(usage.month.costUsd + 0.36 * 11, 6);
+		expect(projection.monthEndUsd).toBeCloseTo(0.05 + 3.96, 6);
 	});
 });
 
