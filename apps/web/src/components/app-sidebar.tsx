@@ -13,6 +13,7 @@ import {
 	IconMessages,
 	IconMoodSmile,
 	IconPlugConnected,
+	IconReceipt,
 	IconSchool,
 	IconSitemap,
 	IconSpeakerphone,
@@ -64,6 +65,11 @@ function organizationGroups(
 
 	if (features?.billing) {
 		items.push({ title: "Billing", link: { to: "/app/org/$org/settings/billing", params }, icon: IconCreditCard });
+	}
+
+	// Self-hosted operators pay the providers directly; elsewhere the viewer pays a plan, or is an agency's customer.
+	if (mode === "local") {
+		items.push({ title: "Spend", link: { to: "/app/org/$org/settings/spend", params }, icon: IconReceipt });
 	}
 
 	items.push({ title: "API Keys", link: { to: "/app/org/$org/settings/api-keys", params }, icon: IconKey });

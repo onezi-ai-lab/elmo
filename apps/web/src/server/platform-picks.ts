@@ -96,7 +96,7 @@ function toOption(config: ModelConfig, forOperator: boolean): PlatformOption {
  * same model could only ever be ticked together. In cloud a grounded call comes
  * from the premium pool, not a pick, hence `excludePremium`.
  */
-function optionsByModel(
+export function optionsByModel(
 	configs: ModelConfig[],
 	{ forOperator, excludePremium }: { forOperator: boolean; excludePremium: boolean },
 ): PlatformOption[] {
@@ -112,7 +112,7 @@ function optionsByModel(
 }
 
 /** Not whitelabel: the agency pays the bills, but the person looking is their customer. */
-async function selfHostedCostBasis(brand: {
+export async function selfHostedCostBasis(brand: {
 	id: string;
 	delayOverrideHours: number | null;
 }): Promise<ModelPickerState["costBasis"]> {
