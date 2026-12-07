@@ -12,7 +12,7 @@ import { getCredential, storedCredentialsLoaded } from "@workspace/lib/secrets";
 import { and, eq, gte, sql } from "drizzle-orm";
 import { z } from "zod";
 import { requireAuthSession, requireOrgAccess } from "@/lib/auth/helpers";
-import { optionsByModel, selfHostedCostBasis } from "@/server/platform-picks";
+import { optionsByModel, selfHostedCostBasis } from "@/server/platform-picks-core";
 import {
 	type BrandProjectionInput,
 	collectProviderBalances,
