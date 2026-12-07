@@ -57,6 +57,7 @@ const config: StorybookConfig = {
 						replacement: path.resolve(mocksDir, "server-prompt-suggestions.ts"),
 					},
 					{ find: /^@\/server\/billing(\.ts)?$/, replacement: path.resolve(mocksDir, "server-billing.ts") },
+					{ find: /^@\/server\/spend(\.ts)?$/, replacement: path.resolve(mocksDir, "server-spend.ts") },
 					{ find: /^@\/server\/team(\.ts)?$/, replacement: path.resolve(mocksDir, "server-team.ts") },
 					{ find: /^@\/server\/api-keys(\.ts)?$/, replacement: path.resolve(mocksDir, "server-api-keys.ts") },
 					{ find: /^@\/server\/mcp(\.ts)?$/, replacement: path.resolve(mocksDir, "server-mcp.ts") },
